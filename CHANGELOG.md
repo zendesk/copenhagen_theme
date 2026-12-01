@@ -1,3 +1,17 @@
+# [4.58.0](https://github.com/zendesk/copenhagen_theme/compare/v4.57.3...v4.58.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* resolve organization selection, search consistency ([9460c56](https://github.com/zendesk/copenhagen_theme/commit/9460c56cd0cba57a25e415e22492fb716375ce9c))
+* resolve the filter search and follow organization pagniation ([ff88d66](https://github.com/zendesk/copenhagen_theme/commit/ff88d6630292261892d7c6e4faa198c038c5dba1))
+* show loading state for organization tags and remove unused search pagination ([2d55cde](https://github.com/zendesk/copenhagen_theme/commit/2d55cde8afc3a13ea4940273873813faf144e013))
+
+
+### Features
+
+* support accessible organization requests (HANGUL-1700, HANGUL-1580) ([411be79](https://github.com/zendesk/copenhagen_theme/commit/411be79922bc58a5a64722c895ed2e74d21dbe9a))
+
 ## [4.57.3](https://github.com/zendesk/copenhagen_theme/compare/v4.57.2...v4.57.3) (2026-11-20)
 
 
