@@ -1,3 +1,10 @@
+# [4.59.0](https://github.com/zendesk/copenhagen_theme/compare/v4.58.0...v4.59.0) (2026-12-01)
+
+
+### Features
+
+* include AI agent tickets in request list ([12fda40](https://github.com/zendesk/copenhagen_theme/commit/12fda405e9ba3e400a59795ccf603713f875e829))
+
 # [4.58.0](https://github.com/zendesk/copenhagen_theme/compare/v4.57.3...v4.58.0) (2026-12-01)
 
 
