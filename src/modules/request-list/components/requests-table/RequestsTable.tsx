@@ -90,7 +90,7 @@ export function RequestsTable({
 
   const requestAttributes: RequestAttribute[] = useMemo(() => {
     if (!ticketFields || ticketFields.length === 0) {
-      return DEFAULT_DESKTOP_COLUMNS.map((identifier) => {
+      return SELECTABLE_COLUMNS.map((identifier) => {
         const label = requestAttributesLabels[identifier] ?? identifier;
         return { identifier, label };
       });
