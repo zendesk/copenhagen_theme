@@ -1,25 +1,54 @@
 <footer class="footer">
   <div class="footer-inner">
-    {{#link 'help_center'}}{{help_center.name}}{{/link}}
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="https://www.here.io" class="footer-logo" aria-label="HERE">
+          <svg xmlns="http://www.w3.org/2000/svg" class="footer-logo-svg" width="62" height="40" aria-hidden="true" focusable="false" viewBox="0 0 108 70" fill="none"><g clip-path="url(#footerLogoClip)"><mask id="footerLogoMask" width="108" height="70" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:luminance"><path fill="#fff" d="M107.442 0H0v70h107.442V0Z"></path></mask><g mask="url(#footerLogoMask)"><path fill="currentColor" d="M61.88 48.414V43.06h5.559c2.113 0 3.271.892 3.271 2.62 0 1.728-.984 2.735-3.011 2.735h-5.82Zm-5.935-6.852v18.11h5.935V52.1h4.169l5.124 7.573h6.746l-4.43-6.105-1.592-1.986c3.184-.892 4.98-2.994 4.98-5.845 0-4.089-3.185-6.507-8.772-6.507h-9.757c-1.39 0-2.403 1.008-2.403 2.333m23.183 0v18.11h17.964v-4.06H85.063v-4.232h12.029v-3.887H85.063V43.29h12.029v-4.06h-15.59c-1.36 0-2.374 1.008-2.374 2.333m-43.6 0v18.11h17.964v-4.06H41.463v-4.232h12.029v-3.887H41.463V43.29h12.029v-4.06h-15.59c-1.361 0-2.374 1.008-2.374 2.333m-8.367 18.11h5.935V39.23h-5.935v8.062H16.563V39.23h-5.935v20.443h5.935v-8.09H27.16v8.09Zm2.777-49.855a3.098 3.098 0 0 0-3.107 3.09c0 1.707 1.39 3.09 3.107 3.09a3.098 3.098 0 0 0 3.106-3.09c0-1.706-1.39-3.09-3.106-3.09Zm-8.127 0a3.098 3.098 0 0 0-3.107 3.09c0 1.707 1.39 3.09 3.107 3.09a3.099 3.099 0 0 0 3.107-3.09c0-1.706-1.39-3.09-3.107-3.09Zm-8.127 0a3.098 3.098 0 0 0-3.107 3.09 3.098 3.098 0 0 0 3.107 3.09 3.099 3.099 0 0 0 3.107-3.09c0-1.706-1.39-3.09-3.107-3.09ZM96.689 70H10.753C4.813 70 0 65.212 0 59.306V10.694C0 4.788 4.814 0 10.752 0H96.69c5.939 0 10.753 4.788 10.753 10.694v48.613c0 5.906-4.814 10.693-10.753 10.693"></path></g></g><defs><clipPath id="footerLogoClip"><path fill="#fff" d="M0 0h107.442v70H0z"></path></clipPath></defs></svg>
+        </a>
+        {{#link 'help_center' class='footer-hc-name'}}{{help_center.name}}{{/link}}
+      </div>
 
-    <div class="footer-language-selector">
-      {{#if alternative_locales}}
-        <div class="dropdown language-selector">
-          <button class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
-            {{current_locale.name}}
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="dropdown-chevron-icon" aria-hidden="true">
-              <path fill="none" stroke="currentColor" stroke-linecap="round" d="M3 4.5l2.6 2.6c.2.2.5.2.7 0L9 4.5"/>
-            </svg>
-          </button>
-          <span class="dropdown-menu dropdown-menu-end" role="menu">
-            {{#each alternative_locales}}
-              <a href="{{url}}" dir="{{direction}}" rel="nofollow" role="menuitem">
-                {{name}}
-              </a>
-            {{/each}}
-          </span>
-        </div>
-      {{/if}}
+      <nav class="footer-nav" aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="https://www.here.io">here.io</a></li>
+          <li><a href="https://www.here.io/enterprise-browser/browser-security">Enterprise Security</a></li>
+          <li><a href="https://www.here.io/support">Support</a></li>
+          <li><a href="https://www.here.io/faq">FAQs</a></li>
+        </ul>
+        <ul class="footer-links footer-social">
+          <li><a href="https://www.linkedin.com/company/here-enterprise/">LinkedIn</a></li>
+          <li><a href="https://www.youtube.com/channel/UC61HthWWPCif1wrYNafuyqQ">YouTube</a></li>
+          <li><a href="https://x.com/here_browser">X</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">&copy; Here Enterprise Inc. All Rights Reserved.</p>
+      <ul class="footer-links footer-legal">
+        <li><a href="https://www.here.io/terms">Terms</a></li>
+        <li><a href="https://www.here.io/privacy">Privacy</a></li>
+      </ul>
+
+      <div class="footer-language-selector">
+        {{#if alternative_locales}}
+          <div class="dropdown language-selector">
+            <button class="dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+              {{current_locale.name}}
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" class="dropdown-chevron-icon" aria-hidden="true">
+                <path fill="none" stroke="currentColor" stroke-linecap="round" d="M3 4.5l2.6 2.6c.2.2.5.2.7 0L9 4.5"/>
+              </svg>
+            </button>
+            <span class="dropdown-menu dropdown-menu-end" role="menu">
+              {{#each alternative_locales}}
+                <a href="{{url}}" dir="{{direction}}" rel="nofollow" role="menuitem">
+                  {{name}}
+                </a>
+              {{/each}}
+            </span>
+          </div>
+        {{/if}}
+      </div>
     </div>
   </div>
 </footer>

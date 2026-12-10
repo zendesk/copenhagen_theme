@@ -1,26 +1,11 @@
-<div class="container">
-  <header class="my-activities-header">
-    <h1>{{t "requests"}}</h1>
-  </header>
-
-  <div id="main-content">
-  </div>
+{{!-- "My activities" is disabled for this Help Center: this page sends visitors to the home page. --}}
+<div class="container-divider"></div>
+<div id="main-content" class="error-page">
+  <h2>{{t 'nonexistent_page'}}</h2>
+  {{#link 'help_center'}}
+    {{t 'back_to_homepage'}}
+  {{/link}}
 </div>
-
-<script type="module">
-  import { renderRequestList } from "request-list"; 
-  
-  const container = document.getElementById("main-content"); 
-  const settings = {{json settings}}; 
-
-
-  const props = {   
-    locale: {{json help_center.locale}},
-    baseLocale: {{json help_center.base_locale}},
-    customStatusesEnabled: {{json help_center.custom_statuses_enabled}},
-    viewRequestsAcrossBrandsEnabled: {{json help_center.view_requests_across_brands_enabled}},
-    filterTicketFieldsByBrand: settings.filter_ticket_fields_by_brand ?? true
-  }; 
-  
-  renderRequestList(settings, props, container);
+<script>
+  window.location.replace({{json (page_path 'help_center')}});
 </script>

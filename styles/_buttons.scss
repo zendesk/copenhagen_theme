@@ -4,8 +4,9 @@
 
   background-color: transparent;
   border: 1px solid $button-color;
-  border-radius: 4px;
+  border-radius: 36px;
   color: $button-color;
+  font-weight: 500;
   cursor: pointer;
   display: inline-block;
   font-size: 12px;
@@ -54,8 +55,9 @@
   cursor: pointer;
   background-color: $button-color;
   border: 0;
-  border-radius: 4px;
+  border-radius: 36px;
   color: $brand_text_color;
+  font-weight: 500;
   font-size: 14px;
   line-height: 2.72;
   min-width: 190px;

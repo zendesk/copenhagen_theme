@@ -1,22 +1,113 @@
 /***** Footer *****/
+// HERE-style footer: plum background, white text (matches here.io)
 .footer {
-  border-top: 1px solid $low-contrast-border-color;
+  background-color: $brand_color;
+  color: $brand_text_color;
   margin-top: 60px;
-  padding: 30px 0;
+  padding: 48px 0 32px;
 
-  a {
-    color: $secondary-text-color;
+  a,
+  a:visited {
+    color: $brand_text_color;
+  }
+
+  a:hover,
+  a:focus {
+    color: $brand_text_color;
+    text-decoration: underline;
   }
 
   &-inner {
     @include max-width-container;
-    display: flex;
-    justify-content: space-between;
   }
 
-  &-language-selector button {
-    color: $secondary-text-color;
-    display: inline-block;
+  &-top {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    @include desktop {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+  }
+
+  &-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &-logo {
+    color: $brand_text_color;
+    display: inline-flex;
+    line-height: 0;
+  }
+
+  &-hc-name {
+    font-family: $heading_font;
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  &-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    @include desktop {
+      align-items: flex-end;
+    }
+  }
+
+  &-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 15px;
+  }
+
+  &-social {
+    font-size: 14px;
+    opacity: .85;
+  }
+
+  &-bottom {
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, .25);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    font-size: 13px;
+    margin-top: 32px;
+    padding-top: 20px;
+  }
+
+  &-copyright {
+    margin: 0;
+  }
+
+  &-legal {
+    font-size: 13px;
+  }
+
+  &-language-selector {
+    margin-inline-start: auto;
+
+    button {
+      color: $brand_text_color;
+      display: inline-block;
+    }
+
+    // dropdown menu has a white background, so keep its links dark
+    .dropdown-menu a,
+    .dropdown-menu a:visited {
+      color: $text_color;
+    }
   }
 }
 

@@ -1,5 +1,5 @@
 /***** Header *****/
-$header-height: 71px;
+$header-height: 72px;
 
 .header {
   @include max-width-container;
@@ -11,17 +11,28 @@ $header-height: 71px;
 }
 
 .logo img {
-  max-height: 37px;
+  max-height: 40px;
   vertical-align: middle;
 }
 
 .logo span {
-  margin: 0 10px;
+  margin: 0 12px;
   color: $brand_color;
+  font-family: $heading_font;
+  font-size: 18px;
+  font-weight: 500;
+  vertical-align: middle;
 }
 
 .logo a {
-  display: inline-block;
+  align-items: center;
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+@media (max-width: 400px) {
+  .logo img { max-height: 32px; }
+  .logo span { font-size: 16px; margin: 0 8px; }
 }
 
 .logo a:hover, .logo a:focus, .logo a:active {
@@ -81,9 +92,10 @@ $header-height: 71px;
     }
 
     border: 0;
-    color: $link_color;
+    color: $text_color;
     display: none;
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 500;
     padding: 0 20px 0 0;
     width: auto;
 
@@ -93,7 +105,7 @@ $header-height: 71px;
     &:focus,
     &:active {
       background-color: transparent;
-      color: $link_color;
+      color: $brand_color;
       text-decoration: underline;
     }
   }

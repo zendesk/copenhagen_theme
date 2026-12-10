@@ -215,11 +215,14 @@ h6 {
 }
 
 h1 {
+  color: $brand_color;
   font-size: 32px;
+  font-weight: 500;
 }
 
 h2 {
   font-size: 22px;
+  font-weight: 500;
 }
 
 h3 {
@@ -346,8 +349,9 @@ ul {
 .button, .pagination-next-link, .pagination-prev-link, .pagination-first-link, .pagination-last-link, .subscriptions-subscribe button, .requests-table-toolbar .organization-subscribe button, .community-follow button, .article-subscribe button, .section-subscribe button, .split-button button {
   background-color: transparent;
   border: 1px solid $brand_color;
-  border-radius: 4px;
+  border-radius: 36px;
   color: $brand_color;
+  font-weight: 500;
   cursor: pointer;
   display: inline-block;
   font-size: 12px;
@@ -386,8 +390,9 @@ ul {
   cursor: pointer;
   background-color: $brand_color;
   border: 0;
-  border-radius: 4px;
+  border-radius: 36px;
   color: $brand_text_color;
+  font-weight: 500;
   font-size: 14px;
   line-height: 2.72;
   min-width: 190px;
@@ -631,7 +636,7 @@ ul {
   position: relative;
   align-items: center;
   display: flex;
-  height: 71px;
+  height: 72px;
   justify-content: space-between;
 }
 @media (min-width: 1160px) {
@@ -642,19 +647,34 @@ ul {
 }
 
 .logo img {
-  max-height: 37px;
+  max-height: 40px;
   vertical-align: middle;
 }
 
 .logo span {
-  margin: 0 10px;
+  margin: 0 12px;
   color: $brand_color;
+  font-family: $heading_font;
+  font-size: 18px;
+  font-weight: 500;
+  vertical-align: middle;
 }
 
 .logo a {
-  display: inline-block;
+  align-items: center;
+  display: inline-flex;
+  white-space: nowrap;
 }
 
+@media (max-width: 400px) {
+  .logo img {
+    max-height: 32px;
+  }
+  .logo span {
+    font-size: 16px;
+    margin: 0 8px;
+  }
+}
 .logo a:hover, .logo a:focus, .logo a:active {
   text-decoration: none;
 }
@@ -675,7 +695,7 @@ ul {
   border: solid 1px #ddd;
   right: 0;
   left: 0;
-  top: 71px;
+  top: 72px;
   z-index: 1;
 }
 .user-nav[aria-expanded=true] > a {
@@ -715,9 +735,10 @@ ul {
 }
 .nav-wrapper-desktop a {
   border: 0;
-  color: $link_color;
+  color: $text_color;
   display: none;
-  font-size: 14px;
+  font-size: 15px;
+  font-weight: 500;
   padding: 0 20px 0 0;
   width: auto;
 }
@@ -731,7 +752,7 @@ ul {
 }
 .nav-wrapper-desktop a:hover, .nav-wrapper-desktop a:focus, .nav-wrapper-desktop a:active {
   background-color: transparent;
-  color: $link_color;
+  color: $brand_color;
   text-decoration: underline;
 }
 
@@ -765,7 +786,7 @@ ul {
   border-bottom: solid 1px #ddd;
   right: 0;
   left: 0;
-  top: 71px;
+  top: 72px;
   z-index: 2;
 }
 .nav-wrapper-mobile .menu-list-mobile[aria-expanded=false] {
@@ -997,19 +1018,24 @@ ul {
 
 /***** Footer *****/
 .footer {
-  border-top: 1px solid #ddd;
+  background-color: $brand_color;
+  color: $brand_text_color;
   margin-top: 60px;
-  padding: 30px 0;
+  padding: 48px 0 32px;
 }
-.footer a {
-  color: lighten($text_color, 20%);
+.footer a,
+.footer a:visited {
+  color: $brand_text_color;
+}
+.footer a:hover,
+.footer a:focus {
+  color: $brand_text_color;
+  text-decoration: underline;
 }
 .footer-inner {
   max-width: 1160px;
   margin: 0 auto;
   padding: 0 5%;
-  display: flex;
-  justify-content: space-between;
 }
 @media (min-width: 1160px) {
   .footer-inner {
@@ -1017,9 +1043,82 @@ ul {
     width: 90%;
   }
 }
+.footer-top {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+@media (min-width: 1024px) {
+  .footer-top {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.footer-logo {
+  color: $brand_text_color;
+  display: inline-flex;
+  line-height: 0;
+}
+.footer-hc-name {
+  font-family: $heading_font;
+  font-size: 18px;
+  font-weight: 500;
+}
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@media (min-width: 1024px) {
+  .footer-nav {
+    align-items: flex-end;
+  }
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+}
+.footer-social {
+  font-size: 14px;
+  opacity: 0.85;
+}
+.footer-bottom {
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  font-size: 13px;
+  margin-top: 32px;
+  padding-top: 20px;
+}
+.footer-copyright {
+  margin: 0;
+}
+.footer-legal {
+  font-size: 13px;
+}
+.footer-language-selector {
+  margin-inline-start: auto;
+}
 .footer-language-selector button {
-  color: lighten($text_color, 20%);
+  color: $brand_text_color;
   display: inline-block;
+}
+.footer-language-selector .dropdown-menu a,
+.footer-language-selector .dropdown-menu a:visited {
+  color: $text_color;
 }
 
 .powered-by-zendesk a,
@@ -1181,9 +1280,7 @@ ul {
 
 /***** Hero component *****/
 .hero {
-  background-image: url($homepage_background_image);
-  background-position: center;
-  background-size: cover;
+  background-color: #F4F2EC;
   height: 300px;
   padding: 0 20px;
   text-align: center;

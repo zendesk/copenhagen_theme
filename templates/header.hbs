@@ -45,8 +45,6 @@
         </button>
         <div class="dropdown-menu" role="menu">
           {{#my_profile role="menuitem"}}{{t 'profile'}}{{/my_profile}}
-          {{link "requests" role="menuitem"}}
-          {{#link "contributions" role="menuitem"}}{{t "activities"}}{{/link}}
           {{link "approval_requests" role="menuitem"}}
           {{contact_details role="menuitem"}}
           {{change_password role="menuitem"}}
@@ -78,8 +76,6 @@
               </div>
             {{/my_profile}}
           </li>
-          <li class="item">{{link "requests"}}</li>
-          <li class="item">{{#link "contributions"}}{{t "activities"}}{{/link}}</li>
           <li class="item">{{link "approval_requests"}}</li>
           <li class="item">{{contact_details}}</li>
           <li class="item">{{change_password class='change-password'}}</li>
