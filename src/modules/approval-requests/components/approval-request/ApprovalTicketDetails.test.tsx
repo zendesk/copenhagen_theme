@@ -28,7 +28,7 @@ const mockTicket: ApprovalRequestTicket = {
 
 describe("ApprovalTicketDetails", () => {
   it("renders basic ticket details", () => {
-    render(<ApprovalTicketDetails ticket={mockTicket} />);
+    render(<ApprovalTicketDetails ticket={mockTicket} locale="en-us" />);
 
     expect(screen.getByText("Ticket details")).toBeInTheDocument();
     expect(screen.getByText("John Requester")).toBeInTheDocument();
@@ -45,7 +45,9 @@ describe("ApprovalTicketDetails", () => {
       ],
     };
 
-    render(<ApprovalTicketDetails ticket={ticketWithCustomFields} />);
+    render(
+      <ApprovalTicketDetails ticket={ticketWithCustomFields} locale="en-us" />
+    );
 
     expect(screen.getByText("Department")).toBeInTheDocument();
     expect(screen.getByText("IT")).toBeInTheDocument();
@@ -62,7 +64,9 @@ describe("ApprovalTicketDetails", () => {
       ],
     };
 
-    render(<ApprovalTicketDetails ticket={ticketWithBooleanFields} />);
+    render(
+      <ApprovalTicketDetails ticket={ticketWithBooleanFields} locale="en-us" />
+    );
 
     expect(screen.getByText("Urgent")).toBeInTheDocument();
     expect(screen.getByText("Yes")).toBeInTheDocument();
@@ -82,7 +86,9 @@ describe("ApprovalTicketDetails", () => {
       ],
     };
 
-    render(<ApprovalTicketDetails ticket={ticketWithArrayFields} />);
+    render(
+      <ApprovalTicketDetails ticket={ticketWithArrayFields} locale="en-us" />
+    );
 
     expect(screen.getByText("Categories")).toBeInTheDocument();
     expect(screen.getByText("Hardware")).toBeInTheDocument();
@@ -98,7 +104,9 @@ describe("ApprovalTicketDetails", () => {
       ],
     };
 
-    render(<ApprovalTicketDetails ticket={ticketWithEmptyFields} />);
+    render(
+      <ApprovalTicketDetails ticket={ticketWithEmptyFields} locale="en-us" />
+    );
 
     expect(screen.getByText("Empty Field")).toBeInTheDocument();
     expect(screen.getAllByText("-")).toHaveLength(2);
@@ -130,6 +138,7 @@ describe("ApprovalTicketDetails", () => {
             malware_scan_status: "malware_not_found",
           },
         ]}
+        locale="en-us"
       />
     );
 
@@ -139,13 +148,19 @@ describe("ApprovalTicketDetails", () => {
   });
 
   it("does not render the attachments section when attachments is absent (effectively approvals_attachments arturo disabled)", () => {
-    render(<ApprovalTicketDetails ticket={mockTicket} />);
+    render(<ApprovalTicketDetails ticket={mockTicket} locale="en-us" />);
 
     expect(screen.queryByText("Attachments")).not.toBeInTheDocument();
   });
 
   it("does not render the attachments section when attachments is empty (feature on, no files)", () => {
-    render(<ApprovalTicketDetails ticket={mockTicket} attachments={[]} />);
+    render(
+      <ApprovalTicketDetails
+        ticket={mockTicket}
+        attachments={[]}
+        locale="en-us"
+      />
+    );
 
     expect(screen.queryByText("Attachments")).not.toBeInTheDocument();
   });
