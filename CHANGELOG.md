@@ -1,3 +1,10 @@
+# [4.60.0](https://github.com/zendesk/copenhagen_theme/compare/v4.59.0...v4.60.0) (2026-12-15)
+
+
+### Features
+
+* **approval-requests:** add added-by tooltip to attachment file names ([abd7d63](https://github.com/zendesk/copenhagen_theme/commit/abd7d63a895092199560738ccf2fd7153e6cec29))
+
 # [4.59.0](https://github.com/zendesk/copenhagen_theme/compare/v4.58.0...v4.59.0) (2026-12-01)
 
 
