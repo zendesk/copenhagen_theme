@@ -67,6 +67,11 @@ parts:
       screenshot: "https://drive.google.com/file/d/1MJLIaKbs7Wqqd7XxrYGuDMht-b0anFUO/view?usp=sharing"
       value: "Attachments"
   - translation:
+      key: "approval-requests.request.ticket-details.attachments.added-by-tooltip"
+      title: "Tooltip shown when hovering a ticket attachment file name - {{addedBy}} is the name of the person who added the file, {{addedDate}} is the formatted date it was added (e.g. 'Dec 09, 2026') and {{fileSize}} is the formatted file size (e.g. '2.94 MB')"
+      screenshot: "https://drive.google.com/file/d/1GAabN476xsOSTHOv1kqUeGMTSoGcH0Iv/view?usp=sharing"
+      value: "Added by {{addedBy}} on {{addedDate}}. File size {{fileSize}}."
+  - translation:
       key: "approval-requests.request.ticket-details.attachments.preview-file"
       title: "Label for the action that opens a preview of a ticket attachment file"
       screenshot: "https://drive.google.com/file/d/1s8akP1uKKLrwrynFuc_1ZvFTagRLx3h1/view?usp=sharing"

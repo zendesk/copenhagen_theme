@@ -89,6 +89,7 @@ interface ApprovalTicketDetailsProps {
   ticket: ApprovalRequestTicket;
   // Only present in the payload when the approvals_attachments arturo is enabled
   attachments?: ApprovalRequestAttachment[];
+  locale: string;
 }
 
 const TicketPriorityKeys = {
@@ -101,6 +102,7 @@ const TicketPriorityKeys = {
 function ApprovalTicketDetails({
   ticket,
   attachments,
+  locale,
 }: ApprovalTicketDetailsProps) {
   const { t } = useTranslation();
 
@@ -148,7 +150,7 @@ function ApprovalTicketDetails({
         ))}
       </CustomFieldsGrid>
       {attachments && attachments.length > 0 && (
-        <AttachmentList attachments={attachments} />
+        <AttachmentList attachments={attachments} locale={locale} />
       )}
     </TicketContainer>
   );

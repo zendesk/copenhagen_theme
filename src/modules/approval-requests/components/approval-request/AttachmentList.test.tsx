@@ -64,7 +64,7 @@ describe("AttachmentList", () => {
       mockAttachment(2, "document.doc"),
     ];
 
-    render(<AttachmentList attachments={attachments} />);
+    render(<AttachmentList attachments={attachments} locale="en-us" />);
 
     expect(screen.getByText("Attachments")).toBeInTheDocument();
     expect(screen.getByText("generic file")).toBeInTheDocument();
@@ -133,7 +133,7 @@ describe("AttachmentList", () => {
       ),
     ];
 
-    render(<AttachmentList attachments={attachments} />);
+    render(<AttachmentList attachments={attachments} locale="en-us" />);
 
     expect(
       screen.queryByRole("button", { name: "Preview file: report.docx" })
@@ -148,7 +148,7 @@ describe("AttachmentList", () => {
       mockAttachment(1, "photo.png", "malware_not_found", "image/png"),
     ];
 
-    render(<AttachmentList attachments={attachments} />);
+    render(<AttachmentList attachments={attachments} locale="en-us" />);
 
     expect(
       screen.getByRole("button", { name: "Preview file: photo.png" })
@@ -158,7 +158,7 @@ describe("AttachmentList", () => {
   it("renders preview and download buttons for each attachment", () => {
     const attachments = [mockAttachment(1, "document.doc")];
 
-    render(<AttachmentList attachments={attachments} />);
+    render(<AttachmentList attachments={attachments} locale="en-us" />);
 
     expect(
       screen.getByRole("button", { name: "Preview file: document.doc" })
@@ -179,7 +179,7 @@ describe("AttachmentList", () => {
     URL.createObjectURL = createObjectURLMock;
     const openMock = jest.spyOn(window, "open").mockReturnValue(null);
 
-    render(<AttachmentList attachments={attachments} />);
+    render(<AttachmentList attachments={attachments} locale="en-us" />);
 
     await userEvent.click(
       screen.getByRole("button", { name: "Preview file: document.doc" })
@@ -206,7 +206,7 @@ describe("AttachmentList", () => {
     global.fetch = jest.fn().mockRejectedValue(new Error("Network error"));
     const openMock = jest.spyOn(window, "open").mockReturnValue(null);
 
-    render(<AttachmentList attachments={attachments} />);
+    render(<AttachmentList attachments={attachments} locale="en-us" />);
 
     await userEvent.click(
       screen.getByRole("button", { name: "Preview file: document.doc" })
@@ -244,7 +244,7 @@ describe("AttachmentList", () => {
         return originalAppendChild(node);
       });
 
-    render(<AttachmentList attachments={attachments} />);
+    render(<AttachmentList attachments={attachments} locale="en-us" />);
 
     await userEvent.click(
       screen.getByRole("button", { name: "Download file: document.doc" })
@@ -268,7 +268,7 @@ describe("AttachmentList", () => {
     global.fetch = jest.fn().mockRejectedValue(new Error("Network error"));
     const openMock = jest.spyOn(window, "open").mockReturnValue(null);
 
-    render(<AttachmentList attachments={attachments} />);
+    render(<AttachmentList attachments={attachments} locale="en-us" />);
 
     await userEvent.click(
       screen.getByRole("button", { name: "Download file: document.doc" })
@@ -290,7 +290,7 @@ describe("AttachmentList", () => {
       mockAttachment(3, "file-3.doc"),
     ];
 
-    render(<AttachmentList attachments={attachments} />);
+    render(<AttachmentList attachments={attachments} locale="en-us" />);
 
     expect(screen.getByText("file-1.doc")).toBeInTheDocument();
     expect(screen.getByText("file-2.doc")).toBeInTheDocument();
@@ -306,7 +306,7 @@ describe("AttachmentList", () => {
       mockAttachment(4, "file-4.doc"),
     ];
 
-    render(<AttachmentList attachments={attachments} />);
+    render(<AttachmentList attachments={attachments} locale="en-us" />);
 
     expect(screen.getByText("file-1.doc")).toBeInTheDocument();
     expect(screen.getByText("file-4.doc")).toBeInTheDocument();
@@ -322,7 +322,7 @@ describe("AttachmentList", () => {
       mockAttachment(5, "file-5.doc"),
     ];
 
-    render(<AttachmentList attachments={attachments} />);
+    render(<AttachmentList attachments={attachments} locale="en-us" />);
 
     expect(screen.getByText("file-1.doc")).toBeInTheDocument();
     expect(screen.getByText("file-2.doc")).toBeInTheDocument();
@@ -341,7 +341,7 @@ describe("AttachmentList", () => {
       mockAttachment(5, "file-5.doc"),
     ];
 
-    render(<AttachmentList attachments={attachments} />);
+    render(<AttachmentList attachments={attachments} locale="en-us" />);
 
     await userEvent.click(screen.getByText("+1 more"));
 
@@ -354,10 +354,31 @@ describe("AttachmentList", () => {
     expect(screen.getByText("+1 more")).toBeInTheDocument();
   });
 
+  it("shows an added-by tooltip with date and file size when hovering the file name", async () => {
+    const attachments = [
+      {
+        ...mockAttachment(1, "report.pdf"),
+        size: 3082830,
+        created_at: "2026-12-09T12:00:00Z",
+        created_by: "Kate",
+      },
+    ];
+
+    render(<AttachmentList attachments={attachments} locale="en-us" />);
+
+    await userEvent.hover(screen.getByText("report.pdf"));
+
+    expect(
+      await screen.findByText(
+        "Added by Kate on Dec 09, 2026. File size 2.94 MB."
+      )
+    ).toBeInTheDocument();
+  });
+
   it("renders a blocked state without preview or download links when the malware scan found malware", () => {
     const attachments = [mockAttachment(1, "suspicious.exe", "malware_found")];
 
-    render(<AttachmentList attachments={attachments} />);
+    render(<AttachmentList attachments={attachments} locale="en-us" />);
 
     expect(screen.getByText("suspicious.exe")).toBeInTheDocument();
     expect(screen.getByText("Blocked")).toBeInTheDocument();
