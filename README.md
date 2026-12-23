@@ -121,7 +121,7 @@ Learn more [here](https://support.zendesk.com/hc/en-us/articles/360001948367).
 
 ## Stylesheet and JavaScript
 
-We use Rollup to compile the JS and CSS files that are used in the theme - `style.css` and `script.js`. Do not edit these directly as they'll be regenerated during release.
+We use Rollup to compile the JS and CSS files that are used in the theme - `style.css` and `script.js`. Do not edit these directly. Run `yarn build` to regenerate them.
 
 To get started:
 
@@ -135,8 +135,7 @@ This will compile all the source code in `src` and `styles` and watch for change
 Notes:
 
 - We intentionally do not use babel so we can get a clean bundle output. Make sure to only use widely supported ecmascript features (ES2015).
-- Both `style.css` and `script.js` are ignored as they'll be regenerated during release. Do not edit these directly.
-  - If you do want to test your changes by importing the branch in Theming Center, you'll need to manually add and commit these files, e.g. `git add -f script.js style.css`
+- Commit the regenerated `style.css` and `script.js` together with your source changes. Zendesk uses these files, and no CI job generates them.
 - You still need to run `zat` to [preview local changes](https://support.zendesk.com/hc/en-us/articles/115014810447) in your test account:
 
 ```console
@@ -148,102 +147,13 @@ The Copenhagen theme doesn't have any assets, but you can add assets to your the
 
 # Accessibility testing
 
-We use a custom node script that runs [lighthouse](https://github.com/GoogleChrome/lighthouse) for automated accessibility testing.
-
-There are two ways of running the script:
-- **Development mode** - it runs the accessibility audits on the local theme preview, on a specific account. It requires `zat theme preview` to be running;
-- **CI mode** - it runs the accessibility audits on the live theme of a specific account.
-
-Depending on the scope of testing, some manual testing might be needed in addition to the above.
+Test accessibility manually when you change the theme.
 Tools like [axe DevTools](https://www.deque.com/axe/devtools/), screen readers e.g. [VoiceOver](https://www.apple.com/voiceover/info/guide/_1121.html), [contrast checkers](https://webaim.org/resources/contrastchecker/) etc. can assist such testing.
-
-## Development mode
-
-To run the accessibility audits while changing the theme, one must first preview the changes on a specific account and then run the audits on that preview. To do so:
-
-1. Create a `.zat` file in the root folder (see [example](.zat.example));
-   1. Specify the account/subdomain to preview the theme;
-   2. Fill `username` and `password` with the credentials of an admin user;
-   3. Specify which `urls` to test (if left empty, the script will test all urls);
-2. Preview the local changes by running the [theme preview command](https://support.zendesk.com/hc/en-us/articles/4408822095642):
-
-```console
-zat theme preview
-```
-
-3. In a separate console install node modules:
-
-```console
-yarn install
-```
-
-4. Then run the accessibility audits in development mode:
-
-```console
-yarn test-a11y -d
-```
-
-## CI mode
-
-To run the accessibility audits on the live theme of a specific account, one must:
-
-1. Install node modules:
-
-```console
-yarn install
-```
-
-2. Set `end_user_email`, `end_user_password`, `subdomain` and `urls` as environment variables and run the accessibility audits in CI mode i.e.:
-
-```console
-end_user_email=<EMAIL> \
-end_user_password=<PASSWORD> \
-subdomain=<SUBDOMAIN> \
-urls="
-    https://<SUBDOMAIN>.zendesk.com/hc/en-us/
-    https://<SUBDOMAIN>.zendesk.com/hc/en-us/requests/new
-    https://<SUBDOMAIN>.zendesk.com/hc/en-us/requests" \
-yarn test-a11y
-```
-
-## Ignore list
-
-If there is a known accessibility issue that should be ignored or can't be fixed right away, one may add a new entry to the ignore list in the [script's configuration object](bin/lighthouse/config.js). This will turn the accessibility issue into a warning instead of erroring.
-
-The entry should include:
-- the audit id;
-- a `path` as a url pattern string;
-- a `selector` as a string.
-
-For example:
-
-```js
-  custom: {
-    ignore: {
-      tabindex: [
-        {
-          path: "*",
-          selector: "body > a.skip-navigation",
-        },
-      ],
-      aria-allowed-attr: [
-        {
-          path: "/hc/:locale/profiles/:id",
-          selector: "body > div.profile-info"
-        }
-      ]
-    },
-  },
-```
-
-In this example, errors for the audit `tabindex` with the selector `body > a.skip-navigation` will be reported as warnings in all pages (`*`). The same will happen for the audit `aria-allowed-attr` with the selector `body > div.profile-info`, but only for the user profile page `/hc/:locale/profiles/:id`.
-
-Please keep in mind that this should only be used when strictly necessarity. Accessibility should be a focus and a priority when making changes to the theme.
 
 # Contributing
 Pull requests are welcome on GitHub at https://github.com/zendesk/copenhagen_theme. Please mention @zendesk/vikings when creating a pull request.
 
-We use [conventional commits](https://conventionalcommits.org/) to improve readability of the project history and to automate the release process. The commit message should therefore respect the following format:
+We use [conventional commits](https://conventionalcommits.org/) to improve readability of the project history. The commit message should therefore respect the following format:
 
 ```
 <type>[optional scope]: <description>
@@ -270,25 +180,25 @@ feat(script): add auto focus to fields with errors
 
 We use [`husky`](https://github.com/typicode/husky) and [`commitlint`](https://github.com/conventional-changelog/commitlint) to validate messages when commiting.
 
-We use [Github actions](https://github.com/features/actions) together with [`semantic-release`](https://github.com/semantic-release/semantic-release) to release a new version of the theme once a PR gets merged. On each merge, `semantic-release` analyses the commit messages and infers a semantic version bump. It then creates a git tag, updates the manifest version and generates the corresponding [changelog](CHANGELOG.md).
+To release a new version of the theme, increase `version` in `manifest.json` by hand.
 
 ## Commit types
 
-The list bellow describes the supported commit types and their effect in the release and changelog.
+The list bellow describes the supported commit types.
 
-| Type     | Description                                                                                            | Release | Changelog                |
-|----------|--------------------------------------------------------------------------------------------------------|---------|--------------------------|
-| build    | Changes that affect the build system or external dependencies                                          | -       | -                        |
-| chore    | Other changes that don't modify the source code                                                        | -       | -                        |
-| ci       | Changes to our CI configuration files and scripts                                                      | -       | -                        |
-| docs     | Documentation only changes                                                                             | -       | -                        |
-| feat     | A new feature                                                                                          | minor   | Features                 |
-| fix      | A bug fix                                                                                              | patch   | Bug Fixes                |
-| perf     | A code change that improves performance                                                                | patch   | Performance Improvements |
-| refactor | A code change that neither fixes a bug nor adds a feature                                              | -       | -                        |
-| revert   | Reverts a previous commit                                                                              | patch   | Reverts                  |
-| style    | Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc) | -       | -                        |
-| test     | Adding missing tests or correcting existing tests                                                      | -       | -                        |
+| Type     | Description                                                                                            |
+|----------|--------------------------------------------------------------------------------------------------------|
+| build    | Changes that affect the build system or external dependencies                                          |
+| chore    | Other changes that don't modify the source code                                                        |
+| ci       | Changes to our CI configuration files and scripts                                                      |
+| docs     | Documentation only changes                                                                             |
+| feat     | A new feature                                                                                          |
+| fix      | A bug fix                                                                                              |
+| perf     | A code change that improves performance                                                                |
+| refactor | A code change that neither fixes a bug nor adds a feature                                              |
+| revert   | Reverts a previous commit                                                                              |
+| style    | Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc) |
+| test     | Adding missing tests or correcting existing tests                                                      |
 
 ## Breaking changes
 
