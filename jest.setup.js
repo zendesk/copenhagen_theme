@@ -1,4 +1,9 @@
 import { jest } from "@jest/globals";
+import { TextEncoder } from "util";
+
+if (typeof window.TextEncoder === "undefined") {
+  window.TextEncoder = TextEncoder;
+}
 
 Object.defineProperty(window, "matchMedia", {
   writable: true,
