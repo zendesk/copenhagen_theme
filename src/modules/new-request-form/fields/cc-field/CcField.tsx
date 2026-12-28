@@ -13,13 +13,11 @@ import AlertWarningStroke from "@zendeskgarden/svg-icons/src/12/alert-warning-st
 import { useTranslation } from "react-i18next";
 import { Span } from "@zendeskgarden/react-typography";
 import type { TicketFieldObject } from "../../../ticket-fields/data-types/TicketFieldObject";
+import { isValidInternationalizedEmail } from "../../../shared";
 
 interface CcFieldProps {
   field: TicketFieldObject;
 }
-
-const EMAIL_REGEX =
-  /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 
 const Container = styled(FauxInput)`
   padding: ${(props) => `${props.theme.space.xxs} ${props.theme.space.sm}`};
@@ -152,7 +150,7 @@ export function CcField({ field }: CcFieldProps): JSX.Element {
           >
             <span ref={gridRowRef} {...getGridRowProps()}>
               {tags.map((email, index) => {
-                const isValid = EMAIL_REGEX.test(email);
+                const isValid = isValidInternationalizedEmail(email.trim());
 
                 return isValid ? (
                   <GridCell key={index} {...getGridCellProps(index)}>

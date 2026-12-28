@@ -5844,6 +5844,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/validator@npm:^13.15.11":
+  version: 13.15.11
+  resolution: "@types/validator@npm:13.15.11"
+  checksum: 10c0/1f97a03a102a06bdf82ab46711334c393e6e09653ff52dedca07d63e8af1d4db6e93ea0cba7fcac82a8998a4c112587628a05588b59697aef5f717a6f3bab1d5
+  languageName: node
+  linkType: hard
+
 "@types/ws@npm:^8.5.4":
   version: 8.5.5
   resolution: "@types/ws@npm:8.5.5"
@@ -9032,6 +9039,7 @@ __metadata:
     "@types/react": "npm:^17.0.62"
     "@types/react-dom": "npm:^17.0.20"
     "@types/styled-components": "npm:^5.1.26"
+    "@types/validator": "npm:^13.15.11"
     "@typescript-eslint/eslint-plugin": "npm:^6.1.0"
     "@typescript-eslint/parser": "npm:^6.1.0"
     "@zendesk/help-center-wysiwyg": "npm:2.0.1"
@@ -9082,6 +9090,7 @@ __metadata:
     lodash.debounce: "npm:^4.0.8"
     node-fetch: "npm:2.6.9"
     prettier: "npm:2.8.4"
+    punycode: "npm:^2.3.1"
     puppeteer: "npm:24.9.0"
     react: "npm:^17.0.2"
     react-dom: "npm:^17.0.2"
@@ -9097,6 +9106,7 @@ __metadata:
     ts-jest: "npm:^29.2.4"
     typescript: "npm:^5.1.6"
     url-pattern: "npm:1.0.3"
+    validator: "npm:~13.15.0"
     vinyl: "npm:^3.0.0"
     vinyl-fs: "npm:^4.0.0"
     wait-on: "npm:8.0.3"
@@ -17160,6 +17170,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"punycode@npm:^2.3.1":
+  version: 2.3.1
+  resolution: "punycode@npm:2.3.1"
+  checksum: 10c0/14f76a8206bc3464f794fb2e3d3cc665ae416c01893ad7a02b23766eb07159144ee612ad67af5e84fa4479ccfe67678c4feb126b0485651b302babf66f04f9e9
+  languageName: node
+  linkType: hard
+
 "puppeteer-core@npm:24.9.0, puppeteer-core@npm:^24.6.1":
   version: 24.9.0
   resolution: "puppeteer-core@npm:24.9.0"
@@ -20358,6 +20375,13 @@ __metadata:
   dependencies:
     builtins: "npm:^5.0.0"
   checksum: 10c0/d7f753c0aac0a2b8dd06752e7278d18165a21e28b5064d897a1b6f10350d857b339d6bd9e08dd140710433479940bec9ba151b619196780dc6e49dd8fbff6df8
+  languageName: node
+  linkType: hard
+
+"validator@npm:~13.15.0":
+  version: 13.15.35
+  resolution: "validator@npm:13.15.35"
+  checksum: 10c0/1958ebcad578128d154853a2b9bf5b95e7738dcc7d1d065e50a969812272312ec379dcaf375b9d7545e04a71de6755f60f5a4b49c1405737a9c80e11da297eef
   languageName: node
   linkType: hard
 
